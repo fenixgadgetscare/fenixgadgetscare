@@ -1,16 +1,28 @@
-# React + Vite
+# Fenix Gadgets Care
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite website for Fenix Gadgets Care, Tiruppur.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Build the static site with `npm run build` and check source with `npm run lint`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Booking form and Google Sheets
 
-## Expanding the ESLint configuration
+The booking form opens WhatsApp with the enquiry details for the customer to review and send. To also record enquiries in a Google Sheet:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Create or open the destination Google Sheet.
+2. In **Extensions → Apps Script**, paste `google-sheets/Code.gs` and save.
+3. Deploy the script as a web app. Choose the account that should receive access to the sheet and allow the web app to execute as that account. Restrict access according to your operating requirements.
+4. Copy the deployed web app URL into a local `.env` file as `VITE_GOOGLE_SHEETS_ENDPOINT=https://script.google.com/macros/s/.../exec`.
+5. Restart Vite or rebuild after changing the environment value.
+
+`.env.example` documents the configuration key. Vite embeds `VITE_` values in the public website bundle, so only use a public Apps Script endpoint intended to receive these booking submissions; never put a secret in that variable. The browser uses a no-cors form post because Apps Script web app responses do not provide a browser-readable confirmation. The UI therefore reports that the request was sent when the network accepts it, but cannot verify that Google appended the row. WhatsApp remains the reviewable customer path.
+
+## Pages and contact links
+
+The journal is available at `#/blog`, which works with the existing GitHub Pages deployment base. The phone number is `95668 86679`, and the Google Maps directions link is preserved in the site source.
